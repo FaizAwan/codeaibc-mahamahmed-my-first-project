@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — Al-Shifa HMS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/public.css">
+</head>
+<body>
+<header class="pub-head"><div class="wrap">
+  <a class="brand" href="home.html" style="margin:0">Al-Shifa HMS</a>
+  <nav class="pub-nav" aria-label="Main"><a href="home.html">Home</a><a href="pricing.html">Pricing</a><a href="signup.html">Sign up</a></nav>
+</div></header>
+<main class="wrap">
+  <section class="hero"><h1>Login</h1>
+  <p class="lede">Pick a role and a display name to explore the demo. No password is needed or stored.</p></section>
+  <div class="card" style="max-width:480px">
+    <p class="notice">Demo only: this never checks a real password and grants no real access.</p>
+    <form id="lf" novalidate>
+      <div class="field"><label for="name">Display name *</label><input id="name" type="text" required><p class="err" id="name-err" hidden></p></div>
+      <div class="field"><label for="role">Role *</label>
+        <select id="role">
+          <option>Admin</option><option>Doctor</option><option>Nurse</option><option>Lab</option>
+          <option>Pharmacist</option><option>Cashier</option><option>Patient</option>
+        </select></div>
+      <button class="btn btn-primary" type="submit">Enter the demo app</button>
+      <p class="err" id="err" hidden></p>
+    </form>
+  </div>
+</main>
+<footer class="pub-foot"><div class="wrap">Al-Shifa HMS — demonstration project.</div></footer>
+<script>
+document.getElementById("lf").addEventListener("submit", function (ev) {
+  ev.preventDefault();
+  var name = document.getElementById("name"), err = document.getElementById("name-err");
+  if (!name.value.trim()) { err.textContent = "Please enter a display name."; err.hidden = false; return; }
+  localStorage.setItem("hms.user", JSON.stringify({ name: name.value.trim(), role: document.getElementById("role").value }));
+  location.href = "index.html";
+});
+</script>
+</body>
+</html>
